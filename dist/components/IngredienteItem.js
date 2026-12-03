@@ -1,19 +1,17 @@
 // ==========================================================================
 // COMPONENTE FILHO: IngredienteItem
-// Conceitos: Input (dados escalados pelo Pai) e Output (evento de marcação)
+// Conceitos: Template acessível com suporte a variantes dark e foco visível
 // ==========================================================================
-// Renderiza um item interativo do checklist mantendo fluxo unidirecional
 export function criarIngredienteItem(dados) {
     const li = document.createElement("li");
     const label = document.createElement("label");
     label.className =
-        "flex items-center gap-3 text-sm text-stone-700 bg-white hover:bg-stone-50 px-3.5 py-2.5 rounded-xl border border-stone-200/80 cursor-pointer transition-colors select-none";
+        "flex items-center gap-3 text-sm text-stone-700 dark:text-stone-200 bg-white dark:bg-stone-900 hover:bg-stone-50 dark:hover:bg-stone-800/80 px-3.5 py-2.5 rounded-xl border border-stone-200/80 dark:border-stone-800 cursor-pointer transition-colors select-none";
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = dados.concluido;
     checkbox.className =
-        "ingrediente-check w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500 cursor-pointer";
-    // Output: Notifica o Componente Pai sobre a mudança de estado deste ingrediente
+        "ingrediente-check w-4 h-4 rounded border-stone-300 dark:border-stone-600 text-amber-600 focus:ring-amber-500 cursor-pointer";
     checkbox.addEventListener("change", () => {
         li.dispatchEvent(new CustomEvent("chefia:alternar-ingrediente", {
             bubbles: true,

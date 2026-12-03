@@ -1,16 +1,14 @@
-/* Diretivas do Tailwind CSS v3 para gerar base, componentes e utilitários */
+/* Diretivas do Tailwind CSS v3 */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  /* Navegação suave entre seções internas */
   html {
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  /* Barra de rolagem discreta */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -22,12 +20,31 @@
     background: #d6d3d1;
     border-radius: 9999px;
   }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #a8a29e;
+  .dark ::-webkit-scrollbar-thumb {
+    background: #44403c;
   }
 }
 
-/* Risca o texto do ingrediente quando o usuário marca o checkbox durante o preparo */
+/* Camada de componentes reutilizáveis para garantir consistência visual entre telas */
+@layer components {
+  .chef-card {
+    @apply bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/90 dark:border-stone-800 shadow-sm transition-colors;
+  }
+
+  .chef-input {
+    @apply w-full bg-stone-50 dark:bg-stone-950 border border-stone-300 dark:border-stone-700 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:bg-white dark:focus:bg-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all;
+  }
+
+  .chef-btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-stone-900 dark:bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 disabled:opacity-50 text-white dark:text-stone-950 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
+  }
+
+  .chef-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
+  }
+}
+
+/* Risca o ingrediente marcado no checklist em ambos os temas */
 .ingrediente-check:checked + span {
   text-decoration: line-through;
   color: #a8a29e;

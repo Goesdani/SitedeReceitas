@@ -4,6 +4,9 @@
 
 // Token tipado que identifica unicamente um serviço no contêiner de provedores
 export class InjectionToken<T> {
+    // Propriedade fantasma garante retenção do tipo T na inferência do inject<T>()
+    public readonly _tipo?: T;
+
     constructor(public readonly descricao: string) {}
 }
 

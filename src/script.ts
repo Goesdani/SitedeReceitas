@@ -1,10 +1,10 @@
 // ==========================================================================
-// ORQUESTRADOR PRINCIPAL: Reatividade com Signals (effect + computed)
+// ORQUESTRADOR PRINCIPAL: Design System Tailwind + Signals + Roteamento SPA
 // ==========================================================================
 
 import { registrarProviders, inject } from "./core/injector.js";
 import { HttpClient, HTTP_CLIENT_TOKEN } from "./core/httpClient.js";
-import { effect } from "./core/signals.js";
+import { signal, effect } from "./core/signals.js";
 import { APP_ROUTES, AppRouter, RouteMatch, SubRotaDetalhe } from "./core/router.js";
 import {
     ReceitasService,
@@ -43,6 +43,10 @@ const router = new AppRouter(APP_ROUTES);
 
 type TipoFeedback = "sucesso" | "erro" | "aviso";
 
+// Signal dedicado à variante visual do tema (Claro / Escuro)
+const TEMA_STORAGE_KEY = "chefia_tema_escuro_v1";
+const modoEscuro = signal<boolean>(localStorage.getItem(TEMA_STORAGE_KEY) === "true");
+
 // ==========================================================================
 // 2. UTILITÁRIOS DE DOM E FEEDBACK
 // ==========================================================================
@@ -61,11 +65,23 @@ function exibirFeedback(mensagem: string, tipo: TipoFeedback): void {
     box.className = "rounded-xl px-4 py-3 text-sm font-medium border transition-all";
 
     if (tipo === "erro") {
-        box.classList.add("bg-rose-50", "border-rose-300", "text-rose-800");
+        box.classList.add(
+            "bg-rose-50", "dark:bg-rose-950/60",
+            "border-rose-300", "dark:border-rose-800",
+            "text-rose-800", "dark:text-rose-200"
+        );
     } else if (tipo === "aviso") {
-        box.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+        box.classList.add(
+            "bg-amber-50", "dark:bg-amber-950/60",
+            "border-amber-300", "dark:border-amber-800",
+            "text-amber-900", "dark:text-amber-200"
+        );
     } else {
-        box.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-800");
+        box.classList.add(
+            "bg-emerald-50", "dark:bg-emerald-950/60",
+            "border-emerald-300", "dark:border-emerald-800",
+            "text-emerald-800", "dark:text-emerald-200"
+        );
     }
 }
 
@@ -82,11 +98,11 @@ function aplicarEstiloClassificacao(
 ): void {
     elemento.className = classesBase;
     if (classificacao === "Rápida") {
-        elemento.classList.add("bg-emerald-100", "text-emerald-800");
+        elemento.classList.add("bg-emerald-100", "dark:bg-emerald-950/80", "text-emerald-800", "dark:text-emerald-300");
     } else if (classificacao === "Moderada") {
-        elemento.classList.add("bg-amber-100", "text-amber-800");
+        elemento.classList.add("bg-amber-100", "dark:bg-amber-950/80", "text-amber-800", "dark:text-amber-300");
     } else {
-        elemento.classList.add("bg-rose-100", "text-rose-800");
+        elemento.classList.add("bg-rose-100", "dark:bg-rose-950/80", "text-rose-800", "dark:text-rose-300");
     }
 }
 
@@ -100,7 +116,6 @@ function renderizarBiblioteca(): void {
     const contadorEl = obterElemento<HTMLSpanElement>("contador-biblioteca");
     const filtroSelect = obterElemento<HTMLSelectElement>("filtro-classificacao");
 
-    // Lê os estados derivados (computed) e signals diretamente
     const receitasVisiveis = receitasService.receitasFiltradas();
     const ativa = receitasService.receitaAtiva();
     const idsNoCardapio = receitasService.cardapioIds();
@@ -149,11 +164,11 @@ function aplicarSubRotaDetalhe(idReceita: number, subRota: SubRotaDetalhe): void
         el.setAttribute("data-router-link", destino);
 
         if (tab.rota === subRota) {
-            el.classList.add("bg-white", "text-amber-700", "border-stone-200");
-            el.classList.remove("text-stone-500", "hover:text-stone-900");
+            el.classList.add("bg-white", "dark:bg-stone-900", "text-amber-700", "dark:text-amber-400");
+            el.classList.remove("text-stone-500", "dark:text-stone-400", "hover:text-stone-900");
         } else {
-            el.classList.remove("bg-white", "text-amber-700");
-            el.classList.add("text-stone-500", "hover:text-stone-900");
+            el.classList.remove("bg-white", "dark:bg-stone-900", "text-amber-700", "dark:text-amber-400");
+            el.classList.add("text-stone-500", "dark:text-stone-400", "hover:text-stone-900");
         }
     }
 
@@ -288,10 +303,20 @@ function renderizarRota(match: RouteMatch): void {
 }
 
 // ==========================================================================
-// 4. EFFECTS REATIVOS (Sincronizam DOM automaticamente sem chamadas manuais)
+// 4. EFFECTS REATIVOS (Tema Tailwind + Estado dos Componentes)
 // ==========================================================================
 
 function registrarEffectsInterface(): void {
+    // Effect 0: Sincroniza a classe .dark no <html> e salva preferência do tema
+    effect(() => {
+        const escuro = modoEscuro();
+        const btnTema = obterElemento<HTMLButtonElement>("btn-alternar-tema");
+        document.documentElement.classList.toggle("dark", escuro);
+        localStorage.setItem(TEMA_STORAGE_KEY, String(escuro));
+        btnTema.setAttribute("aria-pressed", String(escuro));
+        btnTema.textContent = escuro ? "Modo Claro" : "Modo Escuro";
+    });
+
     // Effect 1: Sincroniza estados de loading e erro
     effect(() => {
         const loadingBox = obterElemento<HTMLDivElement>("estado-loading");
@@ -318,7 +343,7 @@ function registrarEffectsInterface(): void {
         }
     });
 
-    // Effect 2: Atualiza o painel de Planejamento do Cardápio a partir do computed resumoCardapio
+    // Effect 2: Atualiza o painel de Planejamento do Cardápio
     effect(() => {
         const resumo = receitasService.resumoCardapio();
         obterElemento("cardapio-qtd-receitas").textContent = String(resumo.quantidadeReceitas);
@@ -326,7 +351,7 @@ function registrarEffectsInterface(): void {
         obterElemento("cardapio-tempo-total").textContent = `${resumo.tempoTotalMinutos} min`;
     });
 
-    // Effect 3: Re-renderiza a biblioteca sempre que a lista filtrada ou o cardápio mudar
+    // Effect 3: Re-renderiza a biblioteca quando filtros ou planejamento mudarem
     effect(() => {
         receitasService.receitasFiltradas();
         receitasService.cardapioIds();
@@ -335,7 +360,7 @@ function registrarEffectsInterface(): void {
         }
     });
 
-    // Effect 4: Re-renderiza o detalhe sempre que porções, checklist ou métricas derivadas mudarem
+    // Effect 4: Re-renderiza o detalhe quando porções ou checklist mudarem
     effect(() => {
         receitasService.metricasAtiva();
         receitasService.ingredientesConcluidos();
@@ -371,7 +396,12 @@ function inicializarEventos(): void {
     const btnLimparCardapio = obterElemento<HTMLButtonElement>("btn-limpar-cardapio");
     const btnSincronizarGet = obterElemento<HTMLButtonElement>("btn-sincronizar-get");
     const btnTentarNovamente = obterElemento<HTMLButtonElement>("btn-tentar-novamente");
+    const btnAlternarTema = obterElemento<HTMLButtonElement>("btn-alternar-tema");
     const formNovaReceita = obterElemento<HTMLFormElement>("form-nova-receita");
+
+    btnAlternarTema.addEventListener("click", () => {
+        modoEscuro.update((atual) => !atual);
+    });
 
     receitasService.resultadosBusca$.subscribe((resultado) => {
         receitasService.finalizarCarregamentoReativo();
