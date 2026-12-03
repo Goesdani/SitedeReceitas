@@ -17,6 +17,7 @@ Aplicação web front-end desenvolvida em **TypeScript**, **Tailwind CSS v3** e 
 - [Design System, Tokens e Componentes Base](./docs/DESIGN_SYSTEM.md)
 - [Guia de Integração, Deploy e Apresentação](./docs/DEPLOY_E_ENTREGA.md)
 - [Roteiro de Apresentação, Rubrica e Retrospectiva](./docs/APRESENTACAO_E_RETROSPECTIVA.md)
+- [Guia de Defesa Técnica e Arguição Final](./docs/DEFESA_E_ARGUICAO.md)
 
 ---
 
