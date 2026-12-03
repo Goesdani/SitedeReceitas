@@ -1,7 +1,8 @@
 // ==========================================================================
 // COMPONENTE FILHO: BibliotecaItem
-// Conceitos: Templates estilizados com Tailwind, Variantes (dark/hover/focus) e Consistência
+// Conceitos: Composição com Componentes Base, Variantes e Outputs Tipados
 // ==========================================================================
+import { criarBadgeStatus, criarBotaoAcao } from "./DesignSystemBase.js";
 export function criarBibliotecaItem(dados) {
     const li = document.createElement("li");
     li.className = dados.ativa
@@ -17,10 +18,12 @@ export function criarBibliotecaItem(dados) {
     const tituloEl = document.createElement("span");
     tituloEl.className = "text-sm font-bold text-stone-900 dark:text-stone-100 leading-snug";
     tituloEl.textContent = dados.titulo;
-    const badgeTempo = document.createElement("span");
-    badgeTempo.className =
-        "font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 shrink-0";
-    badgeTempo.textContent = `${dados.tempoTotal} min`;
+    // Usa o componente base criarBadgeStatus
+    const badgeTempo = criarBadgeStatus({
+        texto: `${dados.tempoTotal} min`,
+        variante: "neutro"
+    });
+    badgeTempo.classList.add("shrink-0");
     linhaTopo.appendChild(tituloEl);
     linhaTopo.appendChild(badgeTempo);
     const subtituloEl = document.createElement("p");
@@ -42,17 +45,17 @@ export function criarBibliotecaItem(dados) {
             detail: { id: dados.id }
         }));
     });
-    const btnRemover = document.createElement("button");
-    btnRemover.type = "button";
-    btnRemover.className =
-        "px-2.5 py-1 rounded-lg text-xs font-semibold text-stone-400 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 transition-colors cursor-pointer";
-    btnRemover.setAttribute("aria-label", `Excluir receita ${dados.titulo}`);
-    btnRemover.textContent = "Excluir";
-    btnRemover.addEventListener("click", () => {
-        li.dispatchEvent(new CustomEvent("chefia:remover-receita", {
-            bubbles: true,
-            detail: { id: dados.id }
-        }));
+    // Usa o componente base criarBotaoAcao
+    const btnRemover = criarBotaoAcao({
+        texto: "Excluir",
+        variante: "perigo-suave",
+        ariaLabel: `Excluir receita ${dados.titulo}`,
+        aoClicar: () => {
+            li.dispatchEvent(new CustomEvent("chefia:remover-receita", {
+                bubbles: true,
+                detail: { id: dados.id }
+            }));
+        }
     });
     barraAcoes.appendChild(btnCardapio);
     barraAcoes.appendChild(btnRemover);

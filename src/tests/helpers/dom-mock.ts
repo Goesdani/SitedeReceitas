@@ -5,9 +5,45 @@
 
 type EventListenerMock = (event: unknown) => void;
 
+export class MockClassList {
+    constructor(private readonly elemento: MockElement) {}
+
+    public add(...tokens: string[]): void {
+        const atuais = new Set(this.elemento.className.split(/\s+/).filter(Boolean));
+        for (const token of tokens) {
+            atuais.add(token);
+        }
+        this.elemento.className = Array.from(atuais).join(" ");
+    }
+
+    public remove(...tokens: string[]): void {
+        const remover = new Set(tokens);
+        const atuais = this.elemento.className
+            .split(/\s+/)
+            .filter((c) => c && !remover.has(c));
+        this.elemento.className = atuais.join(" ");
+    }
+
+    public toggle(token: string, force?: boolean): boolean {
+        const possui = this.contains(token);
+        const deveAdicionar = force !== undefined ? force : !possui;
+        if (deveAdicionar) {
+            this.add(token);
+        } else {
+            this.remove(token);
+        }
+        return deveAdicionar;
+    }
+
+    public contains(token: string): boolean {
+        return this.elemento.className.split(/\s+/).includes(token);
+    }
+}
+
 export class MockElement {
     public tagName: string;
     public className = "";
+    public classList: MockClassList;
     public textContent = "";
     public innerHTML = "";
     public href = "";
@@ -20,6 +56,7 @@ export class MockElement {
 
     constructor(tagName: string) {
         this.tagName = tagName.toUpperCase();
+        this.classList = new MockClassList(this);
     }
 
     public setAttribute(nome: string, valor: string): void {

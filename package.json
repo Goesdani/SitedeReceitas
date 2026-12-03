@@ -1,6 +1,6 @@
 {
   "name": "site-receitas",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "description": "ChefIA — Organizador Inteligente de Receitas com TypeScript, Signals e Tailwind CSS",
   "scripts": {
@@ -9,6 +9,7 @@
     "build": "npm run build:css && npm run build:ts",
     "check": "tsc --noEmit",
     "test": "npm run build:ts && node --test dist/src/tests/*.test.js",
+    "verify": "npm run check && npm test && npm run build",
     "dev": "npm run build && npx serve . -l 3000"
   },
   "devDependencies": {

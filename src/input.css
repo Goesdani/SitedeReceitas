@@ -4,6 +4,22 @@
 @tailwind utilities;
 
 @layer base {
+  /* Design Tokens Globais — Modo Claro (Padrão) */
+  :root {
+    --chef-bg-canvas: #faf9f6;
+    --chef-bg-surface: #ffffff;
+    --chef-border: #e7e5e4;
+    --chef-accent: #d97706;
+  }
+
+  /* Design Tokens Globais — Modo Escuro */
+  .dark {
+    --chef-bg-canvas: #0c0a09;
+    --chef-bg-surface: #1c1917;
+    --chef-border: #292524;
+    --chef-accent: #f59e0b;
+  }
+
   html {
     scroll-behavior: smooth;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -25,10 +41,10 @@
   }
 }
 
-/* Camada de componentes reutilizáveis para garantir consistência visual entre telas */
+/* Componentes base estilizados com Tailwind para consistência em toda a aplicação */
 @layer components {
   .chef-card {
-    @apply bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/90 dark:border-stone-800 shadow-sm transition-colors;
+    @apply bg-chef-surface rounded-2xl border border-chef-border shadow-sm transition-colors;
   }
 
   .chef-input {
@@ -36,11 +52,15 @@
   }
 
   .chef-btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl bg-stone-900 dark:bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 disabled:opacity-50 text-white dark:text-stone-950 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
+    @apply inline-flex items-center justify-center rounded-xl bg-stone-900 dark:bg-amber-500 hover:bg-amber-600 dark:hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-stone-950 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
   }
 
   .chef-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-200 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
+    @apply inline-flex items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800 hover:bg-stone-200 dark:hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed text-stone-800 dark:text-stone-200 font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer;
+  }
+
+  .chef-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-md font-mono text-[11px] font-semibold transition-colors;
   }
 }
 

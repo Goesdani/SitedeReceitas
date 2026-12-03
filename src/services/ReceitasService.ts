@@ -1,6 +1,6 @@
 // ==========================================================================
 // SERVIÇO COMPARTILHADO: ReceitasService
-// Conceitos: State com Signals (signal, update, computed, effect) + RxJS + HttpClient
+// Conceitos: Contratos Tipados + Signals + RxJS + Estados (Loading / Erro)
 // ==========================================================================
 
 import { inject, InjectionToken } from "../core/injector.js";
@@ -16,30 +16,21 @@ import {
     switchMap,
     catchError
 } from "../core/rx.js";
+import {
+    ReceitaDTO,
+    IngredienteDTO,
+    EtapaDTO,
+    CriarReceitaPayload,
+    StatusRequisicao
+} from "../contracts/receitas.contracts.js";
 import { ClassificacaoReceita } from "../components/BibliotecaItem.js";
 
+// Re-exporta os contratos para manter compatibilidade com os demais módulos
+export type Receita = ReceitaDTO;
+export type Ingrediente = IngredienteDTO;
+export type Etapa = EtapaDTO;
+
 export type FiltroClassificacao = "Todas" | ClassificacaoReceita;
-
-export interface Ingrediente {
-    quantidade: number;
-    unidade: string;
-    nome: string;
-    observacao?: string;
-}
-
-export interface Etapa {
-    nome: string;
-    tempo: number;
-}
-
-export interface Receita {
-    readonly id: number;
-    titulo: string;
-    porcoesBase: number;
-    cuidados: string;
-    ingredientes: Ingrediente[];
-    etapas: Etapa[];
-}
 
 export interface MetricReceitaAtiva {
     tempoTotal: number;
@@ -146,7 +137,7 @@ export class ReceitasService {
     private readonly http: HttpClient = inject(HTTP_CLIENT_TOKEN);
 
     // ======================================================================
-    // SIGNALS DE ESTADO BASE (Fonte única de verdade reativa)
+    // SIGNALS DE ESTADO BASE E MÁQUINA DE ESTADOS DA API
     // ======================================================================
     public readonly receitas = signal<Receita[]>([]);
     public readonly receitaAtivaId = signal<number>(0);
@@ -156,15 +147,17 @@ export class ReceitasService {
     public readonly ingredientesConcluidos = signal<number[]>([]);
     public readonly cardapioIds = signal<number[]>(this.carregarCardapioInicial());
 
-    public readonly carregando = signal<boolean>(false);
+    public readonly estadoRequisicao = signal<StatusRequisicao>("ocioso");
     public readonly erroHttp = signal<string | null>(null);
     public readonly requisicoesCanceladas = signal<number>(0);
 
+    // Estado derivado booleano de loading para compatibilidade direta com a UI
+    public readonly carregando = computed<boolean>(() => this.estadoRequisicao() === "carregando");
+
     // ======================================================================
-    // ESTADOS DERIVADOS (computed): recalculados automaticamente
+    // ESTADOS DERIVADOS (computed)
     // ======================================================================
 
-    // Lista filtrada reativamente por classificação e termo de busca
     public readonly receitasFiltradas = computed<Receita[]>(() => {
         const lista = this.receitas();
         const filtro = this.filtroAtual();
@@ -186,13 +179,11 @@ export class ReceitasService {
         });
     });
 
-    // Receita selecionada no momento derivada do ID ativo
     public readonly receitaAtiva = computed<Receita | undefined>(() => {
         const id = this.receitaAtivaId();
         return this.receitas().find((r) => r.id === id);
     });
 
-    // Indicadores e ingredientes escalados derivados automaticamente da receita ativa e porções
     public readonly metricasAtiva = computed<MetricReceitaAtiva | null>(() => {
         const receita = this.receitaAtiva();
         if (!receita) return null;
@@ -219,7 +210,6 @@ export class ReceitasService {
         };
     });
 
-    // Estado derivado do planejamento do cardápio (Prática guiada do Encontro 30)
     public readonly resumoCardapio = computed<ResumoCardapio>(() => {
         const ids = this.cardapioIds();
         const todas = this.receitas();
@@ -235,12 +225,10 @@ export class ReceitasService {
         };
     });
 
-    // Stream RxJS para busca com debounce e cancelamento via switchMap
     private readonly termoBusca$ = new Subject<string>();
     public readonly resultadosBusca$: Observable<ResultadoBuscaReativa>;
 
     private constructor() {
-        // Effect: persiste automaticamente no localStorage sempre que cardapioIds mudar
         effect(() => {
             const idsAtuais = this.cardapioIds();
             localStorage.setItem(CARDAPIO_STORAGE_KEY, JSON.stringify(idsAtuais));
@@ -259,6 +247,7 @@ export class ReceitasService {
                                     ? erro.message
                                     : "Não foi possível concluir a busca.";
                             this.erroHttp.set(msg);
+                            this.estadoRequisicao.set("erro");
                             return of<ResultadoBuscaReativa>({
                                 termo: termoNormalizado,
                                 itens: [],
@@ -267,7 +256,6 @@ export class ReceitasService {
                         })
                     ),
                 () => {
-                    // Incrementa usando signal.update() quando uma requisição anterior é cancelada
                     this.requisicoesCanceladas.update((total) => total + 1);
                 }
             )
@@ -281,7 +269,7 @@ export class ReceitasService {
         return ReceitasService.instancia;
     }
 
-    // --- Ações com update() e set() sobre Signals ---
+    // --- Ações sobre Signals ---
 
     public alternarReceitaNoCardapio(id: number): ResultadoOperacao {
         const receita = this.receitas().find((r) => r.id === id);
@@ -291,7 +279,6 @@ export class ReceitasService {
 
         const jaEsta = this.cardapioIds().includes(id);
 
-        // Uso explícito de signal.update() para manter imutabilidade
         this.cardapioIds.update((listaAtual) =>
             jaEsta ? listaAtual.filter((item) => item !== id) : [...listaAtual, id]
         );
@@ -310,7 +297,7 @@ export class ReceitasService {
 
     public emitirTermoBusca(termo: string): void {
         this.termoBuscaAtual.set(termo.trim().toLowerCase());
-        this.carregando.set(true);
+        this.estadoRequisicao.set("carregando");
         this.erroHttp.set(null);
         this.termoBusca$.next(termo);
     }
@@ -319,7 +306,7 @@ export class ReceitasService {
         return this.http.getObservable<Receita[]>("/api/receitas").pipe(
             map((listaApi) => {
                 this.receitas.set(listaApi);
-                this.carregando.set(false);
+                this.estadoRequisicao.set("sucesso");
 
                 if (!termo) {
                     return { termo, itens: listaApi };
@@ -339,17 +326,19 @@ export class ReceitasService {
     }
 
     public finalizarCarregamentoReativo(): void {
-        this.carregando.set(false);
+        if (this.estadoRequisicao() === "carregando") {
+            this.estadoRequisicao.set("sucesso");
+        }
     }
 
     public simularProximoErroHttp(): void {
         this.http.agendarSimulacaoErro();
     }
 
-    // --- Operações Assíncronas via HttpClient ---
+    // --- Operações Assíncronas via HttpClient (GET / POST / PUT) ---
 
     public async carregarReceitasApi(): Promise<ResultadoOperacao> {
-        this.carregando.set(true);
+        this.estadoRequisicao.set("carregando");
         this.erroHttp.set(null);
 
         try {
@@ -361,6 +350,8 @@ export class ReceitasService {
             }
 
             this.receitas.set(dados);
+            this.estadoRequisicao.set("sucesso");
+
             if (dados.length > 0 && !dados.some((r) => r.id === this.receitaAtivaId())) {
                 this.selecionarReceita(dados[0].id);
             }
@@ -372,9 +363,8 @@ export class ReceitasService {
         } catch (erro) {
             const msg = erro instanceof HttpError ? erro.message : "Erro ao carregar receitas.";
             this.erroHttp.set(msg);
+            this.estadoRequisicao.set("erro");
             return { ok: false, mensagem: msg };
-        } finally {
-            this.carregando.set(false);
         }
     }
 
@@ -405,8 +395,8 @@ export class ReceitasService {
             return { ok: false, mensagem: "Todas as 6 etapas devem ter duração mínima de 1 minuto." };
         }
 
-        const novaReceita: Receita = {
-            id: Date.now(),
+        // Constrói payload conforme contrato CriarReceitaPayload
+        const payload: CriarReceitaPayload = {
             titulo: titulo.trim(),
             porcoesBase,
             cuidados: cuidados.trim(),
@@ -417,15 +407,21 @@ export class ReceitasService {
             }))
         };
 
-        this.carregando.set(true);
+        const novaReceita: ReceitaDTO = {
+            id: Date.now(),
+            ...payload
+        };
+
+        this.estadoRequisicao.set("carregando");
         this.erroHttp.set(null);
 
         try {
-            const criada = await this.http.post<Receita, Receita>("/api/receitas", novaReceita);
+            const criada = await this.http.post<ReceitaDTO, ReceitaDTO>("/api/receitas", novaReceita);
             this.receitas.update((lista) => [...lista, criada]);
             this.filtroAtual.set("Todas");
             this.termoBuscaAtual.set("");
             this.selecionarReceita(criada.id);
+            this.estadoRequisicao.set("sucesso");
 
             return {
                 ok: true,
@@ -434,9 +430,8 @@ export class ReceitasService {
         } catch (erro) {
             const msg = erro instanceof HttpError ? erro.message : "Não foi possível salvar a receita.";
             this.erroHttp.set(msg);
+            this.estadoRequisicao.set("erro");
             return { ok: false, mensagem: msg };
-        } finally {
-            this.carregando.set(false);
         }
     }
 
@@ -446,7 +441,7 @@ export class ReceitasService {
             return { ok: false, mensagem: "Receita não encontrada." };
         }
 
-        this.carregando.set(true);
+        this.estadoRequisicao.set("carregando");
 
         try {
             const filtrada = this.receitas().filter((r) => r.id !== id);
@@ -467,14 +462,18 @@ export class ReceitasService {
                 }
             }
 
+            this.estadoRequisicao.set("sucesso");
             return { ok: true, mensagem: `Receita "${alvo.titulo}" excluída da biblioteca.` };
-        } finally {
-            this.carregando.set(false);
+        } catch (erro) {
+            const msg = erro instanceof HttpError ? erro.message : "Erro ao remover receita.";
+            this.erroHttp.set(msg);
+            this.estadoRequisicao.set("erro");
+            return { ok: false, mensagem: msg };
         }
     }
 
     public async restaurarPadrao(): Promise<ResultadoOperacao> {
-        this.carregando.set(true);
+        this.estadoRequisicao.set("carregando");
         this.erroHttp.set(null);
 
         try {
@@ -483,13 +482,17 @@ export class ReceitasService {
             this.filtroAtual.set("Todas");
             this.termoBuscaAtual.set("");
             this.selecionarReceita(restauradas[0].id);
+            this.estadoRequisicao.set("sucesso");
 
             return {
                 ok: true,
                 mensagem: "Receitas iniciais restauradas com sucesso."
             };
-        } finally {
-            this.carregando.set(false);
+        } catch (erro) {
+            const msg = erro instanceof HttpError ? erro.message : "Erro ao restaurar base.";
+            this.erroHttp.set(msg);
+            this.estadoRequisicao.set("erro");
+            return { ok: false, mensagem: msg };
         }
     }
 

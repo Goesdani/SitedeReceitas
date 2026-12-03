@@ -6,6 +6,7 @@ import { registrarProviders, inject } from "./core/injector.js";
 import { HttpClient, HTTP_CLIENT_TOKEN } from "./core/httpClient.js";
 import { signal, effect } from "./core/signals.js";
 import { APP_ROUTES, AppRouter, RouteMatch, SubRotaDetalhe } from "./core/router.js";
+
 import {
     ReceitasService,
     RECEITAS_SERVICE_TOKEN,
@@ -22,6 +23,11 @@ import {
     IngredienteToggleDetail
 } from "./components/IngredienteItem.js";
 import { criarEtapaItem } from "./components/EtapaItem.js";
+import {
+    criarBadgeStatus,
+    criarBotaoAcao,
+    criarPainelEstado
+} from "./components/DesignSystemBase.js";
 
 // ==========================================================================
 // 1. PROVIDERS E INJEÇÃO DE DEPENDÊNCIA
@@ -274,6 +280,66 @@ function renderizarDetalheReceita(idParam: string, subRota: SubRotaDetalhe): voi
     );
 }
 
+// Renderiza o catálogo vivo de componentes base e estados visuais na aba Como Funciona
+function renderizarCatalogoComponentes(): void {
+    const container = obterElemento<HTMLDivElement>("catalogo-componentes-base");
+    container.innerHTML = "";
+
+    // Bloco 1: Etiquetas e Botões Base (DesignSystemBase.ts)
+    const cardControles = document.createElement("div");
+    cardControles.className =
+        "p-4 rounded-xl border border-stone-200/80 dark:border-stone-800 bg-stone-50/60 dark:bg-stone-950/60 space-y-4";
+
+    const tituloControles = document.createElement("p");
+    tituloControles.className = "text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400";
+    tituloControles.textContent = "Etiquetas de Duração e Ações";
+
+    const linhaBadges = document.createElement("div");
+    linhaBadges.className = "flex flex-wrap gap-2";
+    linhaBadges.appendChild(criarBadgeStatus({ texto: "Rápida • 30 min", variante: "sucesso" }));
+    linhaBadges.appendChild(criarBadgeStatus({ texto: "Moderada • 60 min", variante: "aviso" }));
+    linhaBadges.appendChild(criarBadgeStatus({ texto: "Demorada • 90 min", variante: "perigo" }));
+    linhaBadges.appendChild(criarBadgeStatus({ texto: "8 porções", variante: "neutro" }));
+
+    const linhaBotoes = document.createElement("div");
+    linhaBotoes.className = "flex flex-wrap gap-2 pt-1";
+    linhaBotoes.appendChild(criarBotaoAcao({ texto: "Ação Principal", variante: "primario" }));
+    linhaBotoes.appendChild(criarBotaoAcao({ texto: "Ação Secundária", variante: "secundario" }));
+    linhaBotoes.appendChild(criarBotaoAcao({ texto: "Indisponível", variante: "primario", desabilitado: true }));
+
+    cardControles.appendChild(tituloControles);
+    cardControles.appendChild(linhaBadges);
+    cardControles.appendChild(linhaBotoes);
+
+    // Bloco 2: Estados Alternativos da Interface
+    const cardEstados = document.createElement("div");
+    cardEstados.className = "space-y-2.5";
+    cardEstados.appendChild(
+        criarPainelEstado({
+            tipo: "carregando",
+            titulo: "Estado de Sincronização",
+            descricao: "Feedback visual exibido enquanto os dados são carregados."
+        })
+    );
+    cardEstados.appendChild(
+        criarPainelEstado({
+            tipo: "vazio",
+            titulo: "Estado de Lista Vazia",
+            descricao: "Orientação clara com atalho para restaurar ou cadastrar receitas."
+        })
+    );
+    cardEstados.appendChild(
+        criarPainelEstado({
+            tipo: "erro",
+            titulo: "Estado de Alerta",
+            descricao: "Aviso acessível quando uma entrada inválida ou falha ocorre."
+        })
+    );
+
+    container.appendChild(cardControles);
+    container.appendChild(cardEstados);
+}
+
 let matchAtual: RouteMatch | null = null;
 
 function renderizarRota(match: RouteMatch): void {
@@ -297,6 +363,8 @@ function renderizarRota(match: RouteMatch): void {
         renderizarBiblioteca();
     } else if (match.config.view === "detalhe") {
         renderizarDetalheReceita(match.params.id ?? "", match.subRota);
+    } else if (match.config.view === "escopo") {
+        renderizarCatalogoComponentes();
     } else if (match.config.view === "nao-encontrada") {
         obterElemento("rota-invalida-texto").textContent = `#/${match.caminhoCompleto}`;
     }

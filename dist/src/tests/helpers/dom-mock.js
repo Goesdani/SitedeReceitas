@@ -2,9 +2,44 @@
 // MOCKS DE AMBIENTE (DOM, localStorage, CustomEvent e Espiões)
 // Conceitos: Mocks e isolamento de ambiente para testes rápidos no terminal
 // ==========================================================================
+export class MockClassList {
+    elemento;
+    constructor(elemento) {
+        this.elemento = elemento;
+    }
+    add(...tokens) {
+        const atuais = new Set(this.elemento.className.split(/\s+/).filter(Boolean));
+        for (const token of tokens) {
+            atuais.add(token);
+        }
+        this.elemento.className = Array.from(atuais).join(" ");
+    }
+    remove(...tokens) {
+        const remover = new Set(tokens);
+        const atuais = this.elemento.className
+            .split(/\s+/)
+            .filter((c) => c && !remover.has(c));
+        this.elemento.className = atuais.join(" ");
+    }
+    toggle(token, force) {
+        const possui = this.contains(token);
+        const deveAdicionar = force !== undefined ? force : !possui;
+        if (deveAdicionar) {
+            this.add(token);
+        }
+        else {
+            this.remove(token);
+        }
+        return deveAdicionar;
+    }
+    contains(token) {
+        return this.elemento.className.split(/\s+/).includes(token);
+    }
+}
 export class MockElement {
     tagName;
     className = "";
+    classList;
     textContent = "";
     innerHTML = "";
     href = "";
@@ -16,6 +51,7 @@ export class MockElement {
     listeners = new Map();
     constructor(tagName) {
         this.tagName = tagName.toUpperCase();
+        this.classList = new MockClassList(this);
     }
     setAttribute(nome, valor) {
         this.attributes[nome] = valor;
