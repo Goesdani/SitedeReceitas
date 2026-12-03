@@ -8,6 +8,13 @@ Aplicação web front-end desenvolvida em **TypeScript**, **Tailwind CSS v3** e 
 
 ---
 
+## Documentação do Projeto Final
+
+- [Briefing do Produto (Problema, Usuários e Escopo)](./docs/BRIEFING.md)
+- [Backlog Priorizado e Critérios de Aceite](./docs/BACKLOG.md)
+
+---
+
 ## Como Executar via Docker
 
 1. Suba o ambiente de desenvolvimento (instala dependências, compila CSS + TypeScript e inicia o servidor na porta `3000`):
