@@ -1,3 +1,7 @@
+---
+
+### 3. `README.md` (Atualizado)
+```markdown
 # ChefIA — Organizador Inteligente de Receitas
 
 Aplicação web front-end desenvolvida em **TypeScript**, **Tailwind CSS v3** e arquitetura modular baseada em **Componentes**, **Injeção de Dependência (Singleton)**, **Roteamento SPA**, **HttpClient REST**, **RxJS Streams** e **Signals Reativos**.
@@ -12,6 +16,8 @@ Aplicação web front-end desenvolvida em **TypeScript**, **Tailwind CSS v3** e 
 
 - [Briefing do Produto (Problema, Usuários e Escopo)](./docs/BRIEFING.md)
 - [Backlog Priorizado e Critérios de Aceite](./docs/BACKLOG.md)
+- [Arquitetura do Sistema, Fluxos, Rotas e Modelo de Dados](./docs/ARQUITETURA.md)
+- [Wireframes Responsivos e Estados de Interface](./docs/WIREFRAMES.md)
 
 ---
 
