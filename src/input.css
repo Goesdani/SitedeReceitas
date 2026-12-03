@@ -1,1 +1,34 @@
-@import "tailwindcss";
+/* Diretivas do Tailwind CSS v3 para gerar base, componentes e utilitários */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Navegação suave entre seções internas */
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Barra de rolagem discreta */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d6d3d1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8a29e;
+  }
+}
+
+/* Risca o texto do ingrediente quando o usuário marca o checkbox durante o preparo */
+.ingrediente-check:checked + span {
+  text-decoration: line-through;
+  color: #a8a29e;
+}

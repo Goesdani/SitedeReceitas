@@ -4,6 +4,8 @@ services:
     ports:
       - "3000:3000"
     volumes:
+      # Espelha o código local dentro do container para refletir edições em tempo real
       - .:/app
+      # Isola a pasta node_modules interna do Linux para não conflitar com o Windows
       - /app/node_modules
     command: npm run dev

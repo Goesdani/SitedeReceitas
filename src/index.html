@@ -1,262 +1,503 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="h-full bg-stone-50">
+<html lang="pt-BR" class="h-full bg-[#FAF9F6] text-stone-900">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChefIA — Organizador de Receitas Inteligente</title>
-    <!-- Tailwind CSS (output gerado ou via Play CDN para testes diretos) -->
-    <link rel="stylesheet" href="./output.css">
-</head>
-<body class="h-full font-sans text-stone-800 antialiased flex flex-col md:flex-row">
+    <title>ChefIA — Organizador Inteligente de Receitas</title>
 
-    <!-- BARRA LATERAL DE NAVEGAÇÃO (Sidebar) -->
-    <aside class="w-full md:w-64 bg-stone-900 text-stone-100 flex flex-col justify-between shrink-0 shadow-lg">
+    <!-- Tipografia: Plus Jakarta Sans (UI) e JetBrains Mono (Dados e Tempos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS compilado pelo Tailwind -->
+    <link rel="stylesheet" href="/src/output.css?v=10">
+</head>
+<body class="h-full font-sans antialiased flex flex-col lg:flex-row selection:bg-amber-200 selection:text-stone-900">
+
+    <!-- BARRA LATERAL FIXA -->
+    <aside class="w-full lg:w-72 bg-stone-950 text-stone-200 flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-stone-800/80">
         <div>
-            <!-- Logo / Nome do Projeto -->
-            <div class="p-6 border-b border-stone-800">
-                <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold block mb-1">Projeto Acadêmico</span>
-                <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                    🍳 ChefIA
-                </h1>
-                <p class="text-xs text-stone-400 mt-1">Organizador de Receitas</p>
+            <!-- Marca -->
+            <div class="p-6 lg:p-7 border-b border-stone-800/80">
+                <a href="#/receitas" data-router-link="receitas" class="flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-stone-950 font-extrabold text-lg shadow-md shadow-amber-500/20">
+                        C
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-extrabold tracking-tight text-white leading-none">
+                            Chef<span class="text-amber-400">IA</span>
+                        </h1>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-stone-400 block mt-1">
+                            Gestão Culinária
+                        </span>
+                    </div>
+                </a>
             </div>
 
-            <!-- Navegação Principal com links internos -->
-            <nav class="p-4 space-y-1" aria-label="Navegação Principal">
-                <a href="#proposito" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <span aria-hidden="true">📖</span> Propósito
+            <!-- Menu de Navegação -->
+            <nav class="p-4 lg:p-5 space-y-1.5" aria-label="Navegação Principal">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-2">Menu</p>
+
+                <a href="#/receitas" data-router-link="receitas" class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 transition-colors"></span>
+                    Minhas Receitas
                 </a>
-                <a href="#receitas" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <span aria-hidden="true">🍲</span> Receitas & Gestão
+
+                <a href="#/nova-receita" data-router-link="nova-receita" class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 transition-colors"></span>
+                    Nova Receita
                 </a>
-                <a href="#resultados" class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-stone-300 hover:bg-stone-800 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400">
-                    <span aria-hidden="true">📊</span> Indicadores e Métricas
+
+                <a href="#/escopo" data-router-link="escopo" class="group flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-stone-300 hover:bg-stone-900 hover:text-white focus:outline-none focus:ring-2 focus:ring-amber-400 transition-all">
+                    <span class="w-2 h-2 rounded-full bg-stone-500 group-hover:bg-amber-400 transition-colors"></span>
+                    Como Funciona
                 </a>
             </nav>
         </div>
 
-        <!-- Alunos no rodapé da Sidebar -->
-        <div class="p-4 border-t border-stone-800 text-xs text-stone-400 bg-stone-950/50">
-            <p class="font-semibold text-stone-300">Dupla Desenvolvedora:</p>
-            <p class="mt-0.5">Daniel Augusto Silva de Góes</p>
-            <p>Maria da Guia Ferreira da Silva</p>
-            <p class="mt-2 text-amber-400 font-medium">Turma: TSI 2º Período</p>
+        <!-- Créditos Acadêmicos e Restauração -->
+        <div class="p-5 m-4 rounded-2xl bg-stone-900/90 border border-stone-800 text-xs space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400 font-semibold">TSI • 2º Período</span>
+                <span class="inline-flex items-center gap-1.5 text-[10px] text-emerald-400 font-medium">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Salvo Localmente
+                </span>
+            </div>
+            <div>
+                <p class="font-semibold text-stone-200 mb-1">Desenvolvido por:</p>
+                <p class="text-stone-400 leading-relaxed">Daniel Augusto Silva de Góes</p>
+                <p class="text-stone-400 leading-relaxed">Maria da Guia Ferreira da Silva</p>
+            </div>
+            <button type="button" id="btn-restaurar-padrao" class="w-full py-1.5 px-2.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 text-[11px] font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+                Restaurar Receitas Iniciais
+            </button>
         </div>
     </aside>
 
-    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- ÁREA PRINCIPAL -->
     <div class="flex-1 flex flex-col min-h-screen overflow-y-auto">
-        
+
         <!-- Cabeçalho Superior -->
-        <header class="bg-white border-b border-stone-200 px-6 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-xs">
+        <header class="sticky top-0 z-20 bg-[#FAF9F6]/85 backdrop-blur-md border-b border-stone-200/80 px-6 lg:px-10 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-                <h2 class="text-2xl font-bold text-stone-900 tracking-tight">Painel de Controle Culinário</h2>
-                <p class="text-sm text-stone-500">Gerencie preparações, tempos de etapas e classificações automatizadas.</p>
+                <div class="flex items-center gap-2 text-xs font-mono text-stone-500 mb-0.5">
+                    <span>ChefIA</span>
+                    <span>/</span>
+                    <span id="breadcrumb-rota" class="text-amber-700 font-semibold">receitas</span>
+                </div>
+                <h2 id="titulo-rota-atual" class="text-xl lg:text-2xl font-bold text-stone-900 tracking-tight">Minhas Receitas</h2>
             </div>
-            <div class="flex items-center gap-3">
-                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
-                    Tema 10 — Organizador
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-700 shadow-2xs">
+                    Tempo de referência: <strong class="font-mono text-amber-600">15 min/etapa</strong>
                 </span>
             </div>
         </header>
 
-        <main class="flex-1 p-6 md:p-10 max-w-6xl w-full mx-auto space-y-12">
+        <main class="flex-1 p-6 lg:p-10 max-w-6xl w-full mx-auto space-y-8">
 
-            <!-- SEÇÃO 1: Propósito -->
-            <section id="proposito" class="bg-white rounded-2xl p-6 md:p-8 shadow-xs border border-stone-200">
-                <div class="max-w-3xl">
-                    <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Propósito da Aplicação</span>
-                    <h3 class="text-2xl font-bold text-stone-900 mt-1 mb-4">Padronização e Análise de Preparações Culinárias</h3>
-                    <p class="text-stone-600 leading-relaxed mb-4">
-                        O <strong>ChefIA</strong> foi desenvolvido para otimizar o tempo e a organização na cozinha. Cada receita cadastrada é dividida rigorosamente em <strong>seis etapas ou preparações sequenciais</strong>. O sistema coleta o tempo dedicado a cada fase, calcula automaticamente o tempo total de execução, a média de duração por etapa, e identifica quais etapas ultrapassam o limite de referência estabelecido (15 minutos).
-                    </p>
-                    <p class="text-stone-600 leading-relaxed">
-                        Com base na somatória dos tempos, a receita recebe uma classificação automática entre <strong>Rápida</strong> (até 45 min), <strong>Moderada</strong> (de 46 a 75 min) ou <strong>Demorada</strong> (acima de 75 min), garantindo total previsibilidade antes de iniciar o preparo.
-                    </p>
+            <!-- Indicador de Carregamento -->
+            <div id="estado-loading" role="status" aria-live="polite" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-5 py-4 flex items-center gap-3 text-amber-950 shadow-2xs">
+                <span class="w-4 h-4 rounded-full border-2 border-amber-600 border-t-transparent animate-spin shrink-0"></span>
+                <span class="text-sm font-semibold">Sincronizando suas receitas... Aguarde um instante.</span>
+            </div>
+
+            <!-- Alerta de Falha de Conexão -->
+            <div id="estado-erro-http" role="alert" class="hidden rounded-2xl bg-rose-50 border border-rose-300 p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-rose-900">
+                <div class="space-y-1">
+                    <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-700">Falha na Sincronização</span>
+                    <p id="texto-erro-http" class="text-sm font-medium">Não foi possível carregar os dados no momento.</p>
+                </div>
+                <button type="button" id="btn-tentar-novamente" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer shrink-0">
+                    Tentar Novamente
+                </button>
+            </div>
+
+            <!-- Mensagens de Feedback ao Usuário -->
+            <div id="mensagem-feedback" role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium border"></div>
+
+            <!-- ============================================================== -->
+            <!-- VIEW 1: BIBLIOTECA E PLANEJAMENTO DO CARDÁPIO                  -->
+            <!-- ============================================================== -->
+            <section id="view-lista" class="space-y-6">
+
+                <!-- Resumo do Cardápio Planejado (Estado Derivado via Signals) -->
+                <div class="bg-stone-900 text-stone-100 rounded-2xl p-5 lg:px-7 shadow-xs flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-amber-400 font-semibold">Planejamento do Cardápio</span>
+                        <h3 class="text-base lg:text-lg font-bold text-white mt-0.5">
+                            <span id="cardapio-qtd-receitas">0</span> receita(s) selecionada(s) para preparo
+                        </h3>
+                        <p class="text-xs text-stone-400 mt-0.5">Marque "+ Planejar" nos cartões abaixo para somar porções e tempo total.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="bg-stone-800/90 px-4 py-2 rounded-xl border border-stone-700 text-right">
+                            <span class="block text-[10px] uppercase tracking-wider text-stone-400">Rendimento Total</span>
+                            <span id="cardapio-total-porcoes" class="font-mono text-sm font-bold text-white">0 porções</span>
+                        </div>
+                        <div class="bg-stone-800/90 px-4 py-2 rounded-xl border border-stone-700 text-right">
+                            <span class="block text-[10px] uppercase tracking-wider text-stone-400">Tempo Acumulado</span>
+                            <span id="cardapio-tempo-total" class="font-mono text-sm font-bold text-amber-400">0 min</span>
+                        </div>
+                        <button type="button" id="btn-limpar-cardapio" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer">
+                            Limpar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Catálogo de Receitas -->
+                <div class="bg-white rounded-2xl p-6 lg:p-8 border border-stone-200/90 shadow-xs space-y-5">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                        <div>
+                            <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-600">Catálogo Culinário</span>
+                            <h3 class="text-lg lg:text-xl font-bold text-stone-900">Explore e Organize suas Preparações</h3>
+                            <p class="text-xs text-stone-500 mt-0.5">Clique em uma receita para ajustar o número de porções e acompanhar cada etapa.</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="contador-biblioteca" class="text-xs font-mono font-semibold px-2.5 py-1.5 rounded-lg bg-stone-100 text-stone-700">
+                                0 receitas
+                            </span>
+
+                            <button type="button" id="btn-sincronizar-get" class="inline-flex items-center px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                                Atualizar Lista
+                            </button>
+
+                            <a href="#/nova-receita" data-router-link="nova-receita" class="inline-flex items-center px-3.5 py-1.5 rounded-xl bg-stone-900 hover:bg-amber-600 text-white text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                + Nova Receita
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Busca e Filtro -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 bg-stone-50 p-3.5 rounded-xl border border-stone-200/80">
+                        <div class="md:col-span-8">
+                            <label for="input-busca-reativa" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+                                Buscar por Receita ou Ingrediente
+                            </label>
+                            <input
+                                type="search"
+                                id="input-busca-reativa"
+                                placeholder="Ex: chocolate, frango, alface, panqueca..."
+                                class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+                            >
+                        </div>
+
+                        <div class="md:col-span-4">
+                            <label for="filtro-classificacao" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-1">
+                                Tempo de Preparo
+                            </label>
+                            <select id="filtro-classificacao" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                                <option value="Todas">Todas as receitas</option>
+                                <option value="Rápida">Rápida (até 45 min)</option>
+                                <option value="Moderada">Moderada (46 a 75 min)</option>
+                                <option value="Demorada">Demorada (acima de 75 min)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Cartões -->
+                    <ul id="lista-biblioteca" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <!-- Preenchido dinamicamente -->
+                    </ul>
+
+                    <!-- Estado Vazio -->
+                    <div id="estado-vazio-biblioteca" class="hidden rounded-xl border border-dashed border-stone-300 bg-stone-50 p-8 text-center space-y-3">
+                        <p class="text-sm font-semibold text-stone-700">Nenhuma receita encontrada com esses filtros.</p>
+                        <p class="text-xs text-stone-500">Limpe a busca, altere o filtro ou restaure as receitas iniciais.</p>
+                        <div class="flex justify-center gap-2.5">
+                            <button type="button" id="btn-limpar-busca" class="inline-flex items-center px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                                Limpar Busca
+                            </button>
+                            <button type="button" id="btn-restaurar-vazio" class="inline-flex items-center px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                                Restaurar Iniciais
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            <!-- SEÇÃO 2: Seleção e Cadastro de Receitas -->
-            <section id="receitas" class="space-y-6">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div>
-                        <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Biblioteca de Receitas</span>
-                        <h3 class="text-2xl font-bold text-stone-900">Escolha ou Adicione sua Receita</h3>
-                    </div>
-                    <!-- Seletor de Receita Predefinida -->
-                    <div class="flex items-center gap-3 w-full md:w-auto">
-                        <label for="seletor-receita" class="text-sm font-medium text-stone-700 shrink-0">Receita Ativa:</label>
-                        <select id="seletor-receita" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500 w-full md:w-64">
-                            <!-- Preenchido via JavaScript -->
-                        </select>
+            <!-- ============================================================== -->
+            <!-- VIEW 2: DETALHE DA RECEITA + ABAS                              -->
+            <!-- ============================================================== -->
+            <section id="view-detalhe" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-4 lg:px-6 border border-stone-200/90 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <a href="#/receitas" data-router-link="receitas" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600 hover:text-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 rounded-lg px-2 py-1.5 transition-colors">
+                        ← Voltar para Minhas Receitas
+                    </a>
+
+                    <div class="flex items-center gap-2 bg-amber-50/70 border border-amber-200/80 px-3 py-1.5 rounded-xl">
+                        <label for="input-porcoes" class="text-xs font-bold uppercase tracking-wider text-amber-900 shrink-0">Porções:</label>
+                        <button type="button" id="btn-diminuir-porcoes" aria-label="Diminuir porções" class="w-7 h-7 rounded-lg bg-white border border-amber-300 text-stone-800 font-bold hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors cursor-pointer">
+                            −
+                        </button>
+                        <input type="number" id="input-porcoes" min="1" step="1" value="8" class="w-14 text-center font-mono text-sm font-bold bg-white border border-amber-300 rounded-lg py-1 text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="button" id="btn-aumentar-porcoes" aria-label="Aumentar porções" class="w-7 h-7 rounded-lg bg-white border border-amber-300 text-stone-800 font-bold hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors cursor-pointer">
+                            +
+                        </button>
                     </div>
                 </div>
 
-                <!-- Exibição Dinâmica da Receita Selecionada -->
-                <article class="bg-white rounded-2xl shadow-xs border border-stone-200 overflow-hidden">
-                    <div class="p-6 md:p-8 border-b border-stone-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-stone-50/50">
-                        <div>
-                            <span id="receita-rendimento" class="inline-block px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-200 text-stone-700 mb-2">Rendimento: -</span>
-                            <h4 id="receita-titulo" class="text-2xl font-bold text-stone-900">-</h4>
-                            <p id="receita-cuidados" class="text-sm text-stone-500 mt-1">Cuidados: -</p>
+                <div id="detalhe-nao-encontrado" class="hidden bg-white rounded-2xl p-8 border border-rose-200 text-center space-y-3">
+                    <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-rose-600 bg-rose-50 px-3 py-1 rounded-full">Receita Indisponível</span>
+                    <h3 class="text-xl font-bold text-stone-900">Receita não localizada</h3>
+                    <p class="text-sm text-stone-500 max-w-md mx-auto">Não encontramos uma receita correspondente a este endereço.</p>
+                    <a href="#/receitas" data-router-link="receitas" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-amber-600 text-white text-xs font-semibold transition-colors">
+                        Ver Todas as Receitas
+                    </a>
+                </div>
+
+                <div id="detalhe-conteudo-valido" class="space-y-6">
+                    <article class="bg-white rounded-2xl border border-stone-200/90 shadow-xs overflow-hidden">
+                        <div class="p-6 lg:p-8 border-b border-stone-200/80 bg-gradient-to-r from-stone-50 to-amber-50/30 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="receita-rendimento" class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-stone-900 text-stone-100">
+                                        Rendimento: -
+                                    </span>
+                                    <span id="badge-fator-escala" class="inline-flex items-center px-2.5 py-1 rounded-md font-mono text-xs font-semibold bg-amber-100 text-amber-900">
+                                        Escala: 1.00x
+                                    </span>
+                                    <span id="badge-classificacao" class="px-3 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-stone-200 text-stone-800">
+                                        -
+                                    </span>
+                                </div>
+                                <h3 id="receita-titulo" class="text-2xl lg:text-3xl font-extrabold text-stone-900 tracking-tight">-</h3>
+                                <p id="receita-cuidados" class="text-sm text-stone-600">
+                                    Ponto de atenção: -
+                                </p>
+                            </div>
+
+                            <div class="bg-white px-5 py-3.5 rounded-xl border border-stone-200/90 shadow-2xs shrink-0 self-stretch md:self-auto flex md:flex-col justify-between items-center md:items-end">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-400">Duração Total</span>
+                                <span id="header-tempo-total" class="font-mono text-2xl font-bold text-stone-900">-</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span id="badge-classificacao" class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-stone-200 text-stone-800">-</span>
+
+                        <nav aria-label="Visualização da receita" class="px-6 lg:px-8 pt-4 border-b border-stone-200/80 bg-stone-50/50 flex flex-wrap gap-2">
+                            <a id="tab-visao-geral" href="#/receitas/1/visao-geral" data-router-link="receitas/1/visao-geral" class="px-4 py-2 rounded-t-xl text-xs font-bold uppercase tracking-wider border border-b-0 border-stone-200 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                Visão Geral
+                            </a>
+                            <a id="tab-ingredientes" href="#/receitas/1/ingredientes" data-router-link="receitas/1/ingredientes" class="px-4 py-2 rounded-t-xl text-xs font-bold uppercase tracking-wider border border-b-0 border-stone-200 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                Ingredientes
+                            </a>
+                            <a id="tab-etapas" href="#/receitas/1/etapas" data-router-link="receitas/1/etapas" class="px-4 py-2 rounded-t-xl text-xs font-bold uppercase tracking-wider border border-b-0 border-stone-200 transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                Modo de Preparo (6 Etapas)
+                            </a>
+                        </nav>
+
+                        <div id="grid-subrotas" class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-stone-200/80">
+                            <div id="subview-ingredientes" class="lg:col-span-5 p-6 lg:p-8 bg-stone-50/30">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-base font-bold text-stone-900">Mise en Place (Ingredientes)</h4>
+                                    <span id="contador-ingredientes" class="text-xs font-mono text-stone-500 bg-stone-200/70 px-2 py-0.5 rounded-md">0 itens</span>
+                                </div>
+                                <p class="text-xs text-stone-500 mb-4">Marque os ingredientes conforme for separando na bancada.</p>
+                                <ul id="lista-ingredientes" class="space-y-2"></ul>
+                            </div>
+
+                            <div id="subview-etapas" class="lg:col-span-7 p-6 lg:p-8">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="text-base font-bold text-stone-900">Cronograma das 6 Etapas</h4>
+                                    <span class="text-xs text-stone-500">Destaque âmbar = acima de 15 min</span>
+                                </div>
+                                <ol id="lista-etapas" class="space-y-3"></ol>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Indicadores da Receita -->
+                    <div id="painel-kpis-detalhe" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-xs flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-stone-500">Tempo Total</span>
+                            </div>
+                            <div class="my-4">
+                                <span id="res-total" class="font-mono text-3xl font-bold text-stone-900">-</span>
+                            </div>
+                            <p class="text-xs text-stone-500">Somatória das 6 etapas.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-xs flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-stone-500">Média por Etapa</span>
+                            </div>
+                            <div class="my-4">
+                                <span id="res-media" class="font-mono text-3xl font-bold text-stone-900">-</span>
+                            </div>
+                            <p class="text-xs text-stone-500">Distribuição média de tempo.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-xs flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-stone-500">Etapas &gt; 15 min</span>
+                            </div>
+                            <div class="my-4">
+                                <span id="res-ultrapassam" class="font-mono text-3xl font-bold text-stone-900">-</span>
+                            </div>
+                            <p class="text-xs text-stone-500">Fases mais longas do preparo.</p>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-6 border border-stone-200/90 shadow-xs flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-stone-500">Classificação</span>
+                            </div>
+                            <div class="my-4">
+                                <span id="res-classificacao" class="text-lg font-bold px-3 py-1 rounded-lg inline-block bg-stone-100 text-stone-800">-</span>
+                            </div>
+                            <p class="text-xs text-stone-500">Baseada na duração total.</p>
                         </div>
                     </div>
+                </div>
+            </section>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 p-6 md:p-8">
-                        <!-- Coluna de Ingredientes (Lista Semântica) -->
+            <!-- ============================================================== -->
+            <!-- VIEW 3: CADASTRO DE NOVA RECEITA                               -->
+            <!-- ============================================================== -->
+            <section id="view-nova" class="hidden">
+                <div class="bg-white rounded-2xl p-6 lg:p-8 border border-stone-200/90 shadow-xs">
+                    <div class="border-b border-stone-100 pb-4 mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div>
-                            <h5 class="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-                                🛒 Ingredientes Necessários
-                            </h5>
-                            <ul id="lista-ingredientes" class="space-y-2.5">
-                                <!-- Preenchido dinamicamente -->
-                            </ul>
+                            <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-600">Nova Preparação</span>
+                            <h3 class="text-lg font-bold text-stone-900 mt-0.5">Cadastrar Receita</h3>
+                            <p class="text-xs text-stone-500 mt-1">Preencha os ingredientes com suas medidas base e a duração das 6 etapas de preparo.</p>
                         </div>
-
-                        <!-- Coluna de Etapas de Preparo (Lista Semântica com Tempos) -->
-                        <div>
-                            <h5 class="text-lg font-semibold text-stone-900 mb-4 flex items-center gap-2">
-                                ⏱️ 6 Etapas e Tempos de Preparo
-                            </h5>
-                            <ol id="lista-etapas" class="space-y-3">
-                                <!-- Preenchido dinamicamente -->
-                            </ol>
-                        </div>
+                        <a href="#/receitas" data-router-link="receitas" class="text-xs font-semibold text-stone-500 hover:text-stone-900">
+                            Cancelar
+                        </a>
                     </div>
-                </article>
 
-                <!-- Formulário para Adicionar Nova Receita -->
-                <div class="bg-amber-50/60 rounded-2xl p-6 border border-amber-200/60">
-                    <h5 class="text-lg font-semibold text-stone-900 mb-2 flex items-center gap-2">
-                        ➕ Cadastrar Nova Receita
-                    </h5>
-                    <p class="text-sm text-stone-600 mb-4">Insira o nome, rendimento, cuidados e os tempos exatos para as 6 etapas obrigatórias.</p>
-                    
-                    <form id="form-nova-receita" class="space-y-4">
+                    <form id="form-nova-receita" class="space-y-5" novalidate>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
-                                <label for="nova-titulo" class="block text-xs font-semibold text-stone-700 uppercase mb-1">Nome da Receita</label>
-                                <input type="text" id="nova-titulo" required placeholder="Ex: Risoto de Funghi" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <label for="nova-titulo" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Nome da Receita</label>
+                                <input type="text" id="nova-titulo" required placeholder="Ex: Risoto de Funghi" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all">
                             </div>
                             <div>
-                                <label for="nova-rendimento" class="block text-xs font-semibold text-stone-700 uppercase mb-1">Rendimento</label>
-                                <input type="text" id="nova-rendimento" required placeholder="Ex: 4 porções" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <label for="nova-porcoes" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Rendimento Base (Porções)</label>
+                                <input type="number" min="1" step="1" id="nova-porcoes" required placeholder="Ex: 4" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 font-mono text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all">
                             </div>
                             <div>
-                                <label for="nova-cuidados" class="block text-xs font-semibold text-stone-700 uppercase mb-1">Cuidados Especiais</label>
-                                <input type="text" id="nova-cuidados" required placeholder="Ex: Manter fogo baixo" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <label for="nova-cuidados" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">Cuidados Especiais</label>
+                                <input type="text" id="nova-cuidados" required placeholder="Ex: Manter caldo sempre quente" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-stone-700 uppercase mb-1">Ingredientes (separados por vírgula)</label>
-                            <input type="text" id="nova-ingredientes" required placeholder="Ex: 2 xícaras de arroz, 500ml de caldo, 1 cebola" class="w-full bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <label for="nova-ingredientes" class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                                Ingredientes (formato: <span class="font-mono text-amber-700">quantidade unidade nome</span>, separados por vírgula)
+                            </label>
+                            <input type="text" id="nova-ingredientes" required placeholder="Ex: 2 xícaras arroz arbóreo, 1000 ml caldo de legumes, 100 g funghi seco" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-stone-700 uppercase mb-2">Duração das 6 Etapas (em minutos)</label>
+                            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Duração das 6 Etapas Obrigatórias (em minutos)</label>
                             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-                                <input type="number" min="1" id="etapa-1" required placeholder="Etapa 1" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <input type="number" min="1" id="etapa-2" required placeholder="Etapa 2" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <input type="number" min="1" id="etapa-3" required placeholder="Etapa 3" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <input type="number" min="1" id="etapa-4" required placeholder="Etapa 4" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <input type="number" min="1" id="etapa-5" required placeholder="Etapa 5" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
-                                <input type="number" min="1" id="etapa-6" required placeholder="Etapa 6" class="bg-white border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-1" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 01</label>
+                                    <input type="number" min="1" id="etapa-1" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-2" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 02</label>
+                                    <input type="number" min="1" id="etapa-2" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-3" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 03</label>
+                                    <input type="number" min="1" id="etapa-3" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-4" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 04</label>
+                                    <input type="number" min="1" id="etapa-4" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-5" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 05</label>
+                                    <input type="number" min="1" id="etapa-5" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div class="bg-stone-50 p-2.5 rounded-xl border border-stone-200/80">
+                                    <label for="etapa-6" class="block text-[11px] font-semibold text-stone-500 mb-1">Etapa 06</label>
+                                    <input type="number" min="1" id="etapa-6" required placeholder="min" class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
                             </div>
                         </div>
 
                         <div class="flex justify-end pt-2">
-                            <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-5 py-2.5 rounded-lg text-sm transition-colors shadow-xs cursor-pointer">
-                                Adicionar Receita à Biblioteca
+                            <button type="submit" id="btn-submit-post" class="bg-stone-900 hover:bg-amber-600 disabled:opacity-50 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors shadow-xs focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer">
+                                Salvar Receita
                             </button>
                         </div>
                     </form>
                 </div>
             </section>
 
-            <!-- SEÇÃO 3: Resultados Calculados -->
-            <section id="resultados" class="space-y-6">
-                <div>
-                    <span class="text-amber-600 font-semibold text-sm uppercase tracking-wider">Métricas & Indicadores</span>
-                    <h3 class="text-2xl font-bold text-stone-900">Resultados Processados pelo JavaScript</h3>
-                    <p class="text-stone-600 text-sm mt-1">Cálculos automáticos baseados nos dados da receita selecionada (Limite de referência por etapa: <strong>15 minutos</strong>).</p>
+            <!-- ============================================================== -->
+            <!-- VIEW 4: COMO FUNCIONA (Rota: "escopo")                         -->
+            <!-- ============================================================== -->
+            <section id="view-escopo" class="hidden bg-white rounded-2xl p-6 lg:p-8 border border-stone-200/90 shadow-xs space-y-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-600">Sobre o Organizador</span>
+                        <h3 class="text-xl lg:text-2xl font-bold text-stone-900 mt-1 mb-3">Padronização e Previsibilidade na Cozinha</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            O <strong>ChefIA</strong> divide cada receita em <strong>6 etapas sequenciais</strong>, identifica fases que ultrapassam <strong>15 minutos</strong>, ajusta automaticamente as medidas dos ingredientes para qualquer número de porções e permite planejar o tempo total do seu cardápio.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 shrink-0 bg-stone-50 p-3 rounded-xl border border-stone-200/70">
+                        <div class="px-3 py-2 rounded-lg bg-white border border-stone-200/60 text-center">
+                            <span class="block text-[11px] font-bold text-emerald-700">Rápida</span>
+                            <span class="font-mono text-xs text-stone-500">≤ 45m</span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-white border border-stone-200/60 text-center">
+                            <span class="block text-[11px] font-bold text-amber-700">Moderada</span>
+                            <span class="font-mono text-xs text-stone-500">46–75m</span>
+                        </div>
+                        <div class="px-3 py-2 rounded-lg bg-white border border-stone-200/60 text-center">
+                            <span class="block text-[11px] font-bold text-rose-700">Demorada</span>
+                            <span class="font-mono text-xs text-stone-500">&gt; 75m</span>
+                        </div>
+                    </div>
                 </div>
+            </section>
 
-                <!-- Grid de Cards de Resultados -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <!-- Card 1: Tempo Total -->
-                    <div class="bg-white rounded-2xl p-6 shadow-xs border border-stone-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs uppercase tracking-wider font-semibold text-stone-400 block mb-1">Métrica 01</span>
-                            <h4 class="text-sm font-medium text-stone-700">Tempo Total de Preparo</h4>
-                        </div>
-                        <div class="my-4">
-                            <span id="res-total" class="text-3xl font-bold text-stone-900">-</span>
-                        </div>
-                        <p class="text-xs text-stone-500">Soma das 6 etapas da receita.</p>
-                    </div>
-
-                    <!-- Card 2: Média por Etapa -->
-                    <div class="bg-white rounded-2xl p-6 shadow-xs border border-stone-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs uppercase tracking-wider font-semibold text-stone-400 block mb-1">Métrica 02</span>
-                            <h4 class="text-sm font-medium text-stone-700">Média por Etapa</h4>
-                        </div>
-                        <div class="my-4">
-                            <span id="res-media" class="text-3xl font-bold text-stone-900">-</span>
-                        </div>
-                        <p class="text-xs text-stone-500">Média aritmética do tempo das fases.</p>
-                    </div>
-
-                    <!-- Card 3: Etapas Acima do Limite -->
-                    <div class="bg-white rounded-2xl p-6 shadow-xs border border-stone-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs uppercase tracking-wider font-semibold text-stone-400 block mb-1">Métrica 03</span>
-                            <h4 class="text-sm font-medium text-stone-700">Etapas > 15 min</h4>
-                        </div>
-                        <div class="my-4">
-                            <span id="res-ultrapassam" class="text-3xl font-bold text-stone-900">-</span>
-                        </div>
-                        <p class="text-xs text-stone-500">Quantidade de fases acima do limite.</p>
-                    </div>
-
-                    <!-- Card 4: Classificação Final -->
-                    <div class="bg-white rounded-2xl p-6 shadow-xs border border-stone-200 flex flex-col justify-between">
-                        <div>
-                            <span class="text-xs uppercase tracking-wider font-semibold text-stone-400 block mb-1">Métrica 04</span>
-                            <h4 class="text-sm font-medium text-stone-700">Classificação Final</h4>
-                        </div>
-                        <div class="my-4">
-                            <span id="res-classificacao" class="text-xl font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-lg inline-block">-</span>
-                        </div>
-                        <p class="text-xs text-stone-500">Rápida, Moderada ou Demorada.</p>
-                    </div>
+            <!-- ============================================================== -->
+            <!-- VIEW 5: PÁGINA NÃO ENCONTRADA (Fallback)                       -->
+            <!-- ============================================================== -->
+            <section id="view-nao-encontrada" class="hidden bg-white rounded-2xl p-10 border border-stone-200/90 shadow-xs text-center space-y-4">
+                <span class="inline-block font-mono text-xs font-bold uppercase tracking-widest text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+                    Página Não Encontrada
+                </span>
+                <h3 class="text-2xl font-extrabold text-stone-900">O endereço acessado não existe</h3>
+                <p class="text-sm text-stone-500 max-w-md mx-auto">
+                    Não encontramos nenhuma página em <code id="rota-invalida-texto" class="font-mono bg-stone-100 px-1.5 py-0.5 rounded text-stone-800">-</code>.
+                </p>
+                <div class="pt-2">
+                    <a href="#/receitas" data-router-link="receitas" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-amber-600 text-white text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        Voltar para Minhas Receitas
+                    </a>
                 </div>
             </section>
 
         </main>
 
         <!-- RODAPÉ -->
-        <footer class="bg-stone-900 text-stone-400 py-8 px-6 mt-16 border-t border-stone-800">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+        <footer class="bg-stone-950 text-stone-400 py-8 px-6 lg:px-10 mt-14 border-t border-stone-800">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
                 <div>
-                    <p class="text-white font-semibold text-sm">ChefIA — Organizador de Receitas</p>
-                    <p class="text-xs text-stone-500 mt-0.5">Projeto desenvolvido para avaliação acadêmica.</p>
+                    <p class="text-white font-bold text-sm">Chef<span class="text-amber-400">IA</span> — Organizador Inteligente de Receitas</p>
+                    <p class="text-xs text-stone-500 mt-0.5">Tecnologia em Sistemas para Internet • 2º Período</p>
                 </div>
-                <div class="text-xs">
-                    <p class="text-stone-300 font-medium">Desenvolvido por:</p>
-                    <p class="text-stone-400">Daniel Augusto Silva de Góes & Maria da Guia Ferreira da Silva</p>
-                    <p class="text-amber-400 mt-1 font-semibold">Turma: TSI 2º Período</p>
+                <div class="text-xs text-stone-400">
+                    Daniel Augusto Silva de Góes &amp; Maria da Guia Ferreira da Silva
                 </div>
             </div>
         </footer>
 
     </div>
 
-    <!-- Script JavaScript Conectado -->
-    <script src="./script.js" defer></script>
+    <!-- Bundle ES Module gerado pelo TypeScript -->
+    <script type="module" src="../dist/script.js"></script>
 </body>
 </html>
